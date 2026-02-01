@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Localizar Celular</title>
+</head>
+<body>
+  <h2>Buscando localização...</h2>
+
+  <script>
+    fetch('/api/location')
+      .then(res => res.json())
+      .then(data => {
+        const url =
+          `https://www.google.com/maps?q=${data.lat},${data.lng}`;
+        window.location.href = url;
+      })
+      .catch(() => {
+        document.body.innerHTML =
+          '<h2>Nenhuma localização encontrada</h2>';
+      });
+  </script>
+</body>
+</html>
